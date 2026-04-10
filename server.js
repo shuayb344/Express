@@ -1,9 +1,10 @@
-const express = require('express');
+import express from 'express';
+import path from 'path';
+import router from './routes/posts.js';
+import { fileURLToPath } from 'url';
 const app = express();
-const path = require('path');
-const postsRouter = require('./routes/posts');
-
-app.use('/api/posts', postsRouter);
+const __dirname = fileURLToPath(import.meta.url);
+app.use('/api/posts', router);
 const port = process.env.PORT || 8000;
 
 app.use(express.static(path.join(__dirname, 'public')));

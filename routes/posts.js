@@ -1,5 +1,4 @@
-const e = require('express');
-const express = require('express');
+import express from 'express';
 const router = express.Router();
 const posts = [
     { id: 1, title: 'First Post', content: 'This is the first post.' },
@@ -25,4 +24,4 @@ router.get('/:id', (req,res)=>{
   res.json(post);
 })
 
-module.exports = router;
+export default router;
