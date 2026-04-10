@@ -24,4 +24,19 @@ router.get('/:id', (req,res)=>{
   res.json(post);
 })
 
+router.post('/', (req,res)=>{
+  const title = req.body.title;
+  const content = req.body.content;
+  if (!title || !content) {
+    return res.status(400).json({ error: 'Title and content are required' });
+  }
+  const newPost = {
+    id: posts.length + 1,
+    title,
+    content
+  };
+  posts.push(newPost);
+  res.status(201).json(posts);
+})
+
 export default router;
