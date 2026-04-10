@@ -38,5 +38,31 @@ router.post('/', (req,res)=>{
   posts.push(newPost);
   res.status(201).json(posts);
 })
+router.put('/:id',(req,res)=>{
+  const postId = parseInt(req.params.id);
+  const post = posts.find(p => p.id === postId);
+  if (!post) {
+    return res.status(404).json({ error: 'Post not found' });
+  }
+  const title = req.body.title;
+  const content = req.body.content;
+  if (title) {
+    post.title = title;
+  }
+  if (content) {
+    post.content = content;
+  }
+  res.json(post);
+})
+
+router.delete('/:id',(req,res)=>{
+  const postId = parseInt(req.params.id);
+  const postIndex = posts.findIndex(p => p.id === postId);
+  if (postIndex === -1) {
+    return res.status(404).json({ error: 'Post not found' });
+  }
+  posts.splice(postIndex, 1);
+  res.json({ message: 'Post deleted successfully' });
+})
 
 export default router;
